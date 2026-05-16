@@ -1,0 +1,29 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Memall2" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/cinema_deep_blue</item>
+        <item name="colorPrimaryVariant">@color/cinema_deep_blue_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+
+        <item name="android:fontFamily">@font/anton</item>
+        <item name="fontFamily">@font/anton</item>
+
+        <item name="colorAccent">@color/cinema_gold</item>
+
+
+        <item name="android:windowBackground">@color/cinema_black</item>
+        <item name="colorSurface">@color/cinema_dark_gray</item>
+        <item name="colorOnSurface">@color/text_primary_dark</item>
+
+
+        <item name="toolbarStyle">@style/Widget.App.Toolbar.Night</item>
+    </style>
+
+    <!-- Stile Toolbar specifico per night -->
+    <style name="Widget.App.Toolbar.Night" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/cinema_dark_gray</item>
+        <item name="titleTextColor">@color/white</item>
+    </style>
+</resources>

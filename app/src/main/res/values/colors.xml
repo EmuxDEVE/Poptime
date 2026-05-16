@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!--sfondi -->
+    <color name="cinema_black">#121212</color>
+    <color name="cinema_dark_gray">#1E1E1E</color>
+
+    <!--colori Primari -->
+    <color name="cinema_deep_blue">#2c3e50</color>
+    <color name="cinema_deep_blue_dark">#1B2631</color>
+
+    <!--colore d'Accento -->
+    <color name="cinema_gold">#FFD700</color>
+
+    <!--testi -->
+    <color name="text_primary_dark">#FFFFFF</color>
+    <color name="text_secondary_dark">#B3FFFFFF</color>
+
+    <color name="orange">#FFFFA500</color>
+    <color name="teal">#008080</color>
+    <color name="pink">#FFC0CB</color>
+    <color name="lime">#00FF00</color>
+    <color name="green">#00FF00</color>
+    <color name="gold">#FFD700</color>
+    <color name="aqua">#00BCD4</color>
+    <color name="turquoise">#48D1CC</color>
+    <color name="deepbluesky">#00BFFF</color>
+    <color name="material_green_700">#388E3C</color>
+</resources>

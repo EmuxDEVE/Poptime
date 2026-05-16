@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item android:id="@+id/toWatchMovies"
+        android:title="@string/toWatch"
+        android:icon="@drawable/ic_movie_to_watch"
+       app:showAsAction="ifRoom"/>
+
+    <item android:id="@+id/watchedMovies"
+        android:title="@string/watched"
+        android:icon="@drawable/ic_movie_watched"
+        app:showAsAction="ifRoom"/>
+
+    <item android:id="@+id/upcomingMovies"
+        android:title="@string/upcoming"
+        android:icon="@drawable/ic_movie_upcoming"
+        app:showAsAction="ifRoom"/>
+
+</menu>

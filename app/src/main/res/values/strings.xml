@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">PopTime</string>
+    <string name="toWatch">Da Vedere</string>
+    <string name="watched">Visto</string>
+    <string name="upcoming">Prossimamente</string>
+    <string name="cover_image">Aggiungi immagine</string>
+    <string name="back">Indietro</string>
+    <string-array name="stati_array">
+        <item>@string/toWatch</item>
+        <item>@string/watched</item>
+        <item>@string/upcoming</item>
+    </string-array>
+
+</resources>

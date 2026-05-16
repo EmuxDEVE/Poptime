@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    android:background="?android:attr/windowBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Titolo" />
+        <EditText
+            android:id="@+id/etTitolo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Inserisci il titolo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Descrizione" />
+        <EditText
+            android:id="@+id/etDescrizione"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Inserisci una descrizione"
+            android:minLines="3"
+            android:gravity="top"
+            android:inputType="textMultiLine" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Genere" />
+        <EditText
+            android:id="@+id/etGenere"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Es. Fantascienza" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Anno di uscita" />
+        <EditText
+            android:id="@+id/etAnnoUscita"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Es. 2014"
+            android:inputType="number" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Con chi" />
+        <EditText
+            android:id="@+id/etConChi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Es. Marco, Chiara" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dove vederlo" />
+        <EditText
+            android:id="@+id/etDove"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Netflix, Cinema, Prime Video..." />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quando vederlo (es. 2025-07-10)" />
+        <EditText
+            android:id="@+id/etQuando"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="yyyy-MM-dd"
+            android:inputType="date" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Stato" />
+        <Spinner
+            android:id="@+id/spinnerStato"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:id="@+id/buttonRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal"
+            android:gravity="center_horizontal"
+            android:layout_gravity="center_horizontal">
+            <Button
+            android:id="@+id/btnCanc"
+            android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cancella il film"
+            android:layout_marginEnd="8dp"
+                android:layout_marginTop="0dp" />
+            <Button
+            android:id="@+id/btnSalva"
+            android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Salva modifiche"
+            android:layout_marginStart="8dp"
+                android:layout_marginTop="0dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

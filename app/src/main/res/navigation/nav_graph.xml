@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/allMoviesFragment">
+
+    <fragment
+        android:id="@+id/allMoviesFragment"
+        android:name="com.example.memall2.AllMoviesFragment"
+        android:label="Tutti i film"
+        tools:layout="@layout/all_movies_fragment">
+        <action
+            android:id="@+id/action_allMoviesFragment_to_movieDetailFragment"
+            app:destination="@id/movieDetailFragment" />
+        <action
+            android:id="@+id/action_allMoviesFragment_to_addMovieFragment"
+            app:destination="@id/addMovieFragment" />
+        <action
+            android:id="@+id/action_allMoviesFragment_to_favoriteFragment"
+            app:destination="@id/favoriteFragment" />
+        <action
+            android:id="@+id/action_allMoviesFragment_to_recommendationFragment"
+            app:destination="@id/recommendationFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/toWatchmoviesFragment"
+        android:name="com.example.memall2.ToWatchMoviesFragment"
+        android:label="Film da vedere"
+        tools:layout="@layout/to_watch_movies_fragment">
+        <action
+            android:id="@+id/action_toWatchmoviesFragment_to_movieDetailFragment"
+            app:destination="@id/movieDetailFragment" />
+        <action
+            android:id="@+id/action_toWatchmoviesFragment_to_addMovieFragment"
+            app:destination="@id/addMovieFragment" />
+        <action
+            android:id="@+id/action_toWatchMoviesFragment_to_favoriteFragment"
+            app:destination="@id/favoriteFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/watchedMoviesFragment"
+        android:name="com.example.memall2.WatchedMoviesFragment"
+        android:label="Film visti"
+        tools:layout="@layout/watched_movies_fragment">
+        <action
+            android:id="@+id/action_watchedMoviesFragment_to_movieDetailFragment"
+            app:destination="@id/movieDetailFragment" />
+        <action
+            android:id="@+id/action_watchedMoviesFragment_to_addMovieFragment"
+            app:destination="@id/addMovieFragment" />
+        <action
+            android:id="@+id/action_watchedMoviesFragment_to_favoriteFragment"
+            app:destination="@id/favoriteFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/upcomingMoviesFragment"
+        android:name="com.example.memall2.UpcomingMoviesFragment"
+        android:label="Film in Uscita"
+        tools:layout="@layout/upcoming_movies_fragment">
+        <action
+            android:id="@+id/action_upcomingMoviesFragment_to_movieDetailFragment"
+            app:destination="@id/movieDetailFragment" />
+        <action
+            android:id="@+id/action_upcomingMoviesFragment_to_addMovieFragment"
+            app:destination="@id/addMovieFragment" />
+        <action
+            android:id="@+id/action_upcomingMoviesFragment_to_favoriteFragment"
+            app:destination="@id/favoriteFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/favoriteFragment"
+        android:name="com.example.memall2.FavoriteFragment"
+        android:label="Dettagli film"
+        tools:layout="@layout/favorite_fragment">
+        <action
+            android:id="@+id/action_favoriteFragment_to_movieDetailFragment"
+            app:destination="@id/movieDetailFragment" />
+        <action
+            android:id="@+id/action_favoriteFragment_to_addMovieFragment"
+            app:destination="@id/addMovieFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/movieDetailFragment"
+        android:name="com.example.memall2.MovieDetailFragment"
+        android:label="Dettagli film"
+        tools:layout="@layout/movie_detail_fragment">
+        <argument
+            android:name="filmId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_movieDetailFragment_to_modifyMovieFragment"
+            app:destination="@id/modifyMovieFragment" />
+        <action
+            android:id="@+id/action_movieDetailFragment_to_planningFragment"
+            app:destination="@id/planningFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/planningFragment"
+        android:name="com.example.memall2.PlanningFragment"
+        android:label="Modifica film"
+        tools:layout="@layout/modify_movie_fragment">
+        <argument
+            android:name="filmId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/modifyMovieFragment"
+        android:name="com.example.memall2.ModifyMovieFragment"
+        android:label="Modifica film"
+        tools:layout="@layout/modify_movie_fragment">
+        <argument
+            android:name="filmId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addMovieFragment"
+        android:name="com.example.memall2.AddMovieFragment"
+        android:label="Aggiunta film"
+        tools:layout="@layout/add_movie_fragment">
+    </fragment>
+
+    <fragment
+        android:id="@+id/recommendationFragment"
+        android:name="com.example.memall2.RecommendationFragment"
+        android:label="Film consigliati"
+        tools:layout="@layout/recommendation_fragment">
+        <action
+            android:id="@+id/action_recommendationFragment_to_selectionFragment"
+            app:destination="@id/selectionFragment" />
+        <action
+            android:id="@+id/action_recommendationFragment_to_resultsFragment"
+            app:destination="@id/resultsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/selectionFragment"
+        android:name="com.example.memall2.SelectionFragment"
+        android:label="Scegli"
+        tools:layout="@layout/selection_fragment">
+        <argument
+            android:name="selectionType"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_selectionFragment_to_resultsFragment"
+            app:destination="@id/resultsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultsFragment"
+        android:name="com.example.memall2.ResultsFragment"
+        android:label="Film Consigliati"
+        tools:layout="@layout/results_fragment" >
+        <action
+        android:id="@+id/action_resultsFragment_to_movieDetailFragment"
+        app:destination="@id/movieDetailFragment" />
+</fragment>
+
+</navigation>
+

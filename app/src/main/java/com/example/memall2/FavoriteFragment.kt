@@ -1,0 +1,146 @@
+package com.example.memall2
+
+import android.content.Intent
+import android.os.Bundle
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.memall2.adapter.MovieAdapter
+import com.firebase.ui.auth.AuthUI
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.firestore
+import model.Film
+
+
+class FavoriteFragment : Fragment(),View.OnClickListener {
+
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var adapter: MovieAdapter
+    private lateinit var emptyMessageTextView: TextView
+    private lateinit var fabAddMovie: Button
+    private var fullFilmList: List<Film> = listOf() //lista di tutti i film nel db
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        return inflater.inflate(R.layout.favorite_fragment, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        //freccia indietro e titolo toolbar
+        (requireActivity() as AppCompatActivity).supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Film preferiti"
+
+        recyclerView = view.findViewById(R.id.rv)
+
+        adapter = MovieAdapter { film ->
+            val action = FavoriteFragmentDirections
+                .actionFavoriteFragmentToMovieDetailFragment(film.id)
+            findNavController().navigate(action)
+        }
+
+
+        recyclerView.layoutManager = LinearLayoutManager(requireContext())
+        recyclerView.adapter = adapter
+
+        emptyMessageTextView = view.findViewById(R.id.empty_view)
+
+        fabAddMovie = view.findViewById(R.id.add_btn)
+        fabAddMovie.setOnClickListener(this)
+
+//logout
+        val logoutBtn: Button = view.findViewById(R.id.logout_btn)
+        logoutBtn.setOnClickListener {
+            AuthUI.getInstance()
+                .signOut(requireContext())
+                .addOnCompleteListener {
+                    val intent = Intent(requireContext(), WelcomeActivity::class.java)
+                    startActivity(intent)
+                }
+        }
+
+        caricaTuttiIFilm()
+
+        val searchView = view.findViewById<SearchView>(R.id.search_view)
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                return false
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                filterFilmList(newText)
+                return true
+            }
+        })
+    }
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.add_btn -> {
+                findNavController().navigate(R.id.action_favoriteFragment_to_addMovieFragment)
+            }
+        }
+    }
+    //prende i film dal db e li carica nell'adapter
+    private fun caricaTuttiIFilm() {
+        val uid = Firebase.auth.currentUser?.uid ?: return
+        val db = Firebase.firestore
+
+        db.collection("utenti")
+            .document(uid)
+            .collection("watchlist")
+            .whereEqualTo("preferito", true)//filtra i film preferiti
+            .get()
+            .addOnSuccessListener { result ->
+                val filmList = result.map { doc -> //controllo null più tardi
+                    val film = doc.toObject(Film::class.java)
+                    film.id = doc.id //imposta l'ID del documento Firestore
+                    film
+                }
+
+                fullFilmList = filmList
+
+                if (filmList.isEmpty()) {
+                    emptyMessageTextView.visibility = View.VISIBLE
+                    recyclerView.visibility = View.GONE
+                } else {
+                    emptyMessageTextView.visibility = View.GONE
+                    recyclerView.visibility = View.VISIBLE
+                    adapter.submitList(filmList)
+                }
+            }
+            .addOnFailureListener {
+                Log.e("Firestore", "Errore caricamento film", it)
+            }
+    }
+
+    private fun filterFilmList(query: String?) {
+        val filteredList = if (query.isNullOrBlank()) {
+            fullFilmList//se vuoto ritorna tutta la lista
+        } else {
+            fullFilmList.filter {//esegue la query ignorando minuscolo o maiuscolo
+                it.titolo.contains(query, ignoreCase = true) ||
+                        it.genere.contains(query, ignoreCase = true) ||
+                        it.descrizione.contains(query, ignoreCase = true) ||
+                        it.annoUscita.contains(query, ignoreCase = true) ||
+                        it.doveVederlo.contains(query, ignoreCase = true) ||
+                        it.conChi.contains(query, ignoreCase = true)
+
+            }
+        }
+        adapter.submitList(filteredList)
+    }
+
+}

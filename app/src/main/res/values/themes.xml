@@ -1,0 +1,33 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--base application theme. -->
+    <style name="Base.Theme.Memall2" parent="Theme.Material3.Dark.NoActionBar">
+        <!--colori primari del brand -->
+        <item name="colorPrimary">@color/cinema_deep_blue</item>
+        <item name="colorPrimaryVariant">@color/cinema_deep_blue_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <item name="android:fontFamily">@font/anton</item>
+        <item name="fontFamily">@font/anton</item>
+
+        <!--colore d'accento per controlli UI come checkbox e pulsanti -->
+        <item name="colorAccent">@color/cinema_gold</item>
+
+        <!--colori di sfondo e superfici -->
+        <item name="android:windowBackground">@color/cinema_black</item>
+        <item name="colorSurface">@color/cinema_dark_gray</item>
+        <item name="colorOnSurface">@color/text_primary_dark</item>
+
+        <!--stile per la Toolbar -->
+        <item name="toolbarStyle">@style/Widget.App.Toolbar</item>
+
+    </style>
+
+    <style name="Theme.Memall2" parent="Base.Theme.Memall2" />
+
+    <!--stile personalizzato per la Toolbar -->
+    <style name="Widget.App.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/cinema_dark_gray</item>
+        <item name="titleTextColor">@color/white</item>
+    </style>
+
+</resources>

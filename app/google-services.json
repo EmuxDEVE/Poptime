@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "823934126346",
+    "project_id": "memall2",
+    "storage_bucket": "memall2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:823934126346:android:80395da24927746540d2f3",
+        "android_client_info": {
+          "package_name": "com.example.memall2"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "823934126346-enod1caeqas0jklv6i9stp4ver3rhval.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.memall2",
+            "certificate_hash": "7fd1bcef0975968afa8e4e3dbdd02327d3dfc528"
+          }
+        },
+        {
+          "client_id": "823934126346-hpdjet8tqpfpg47pf0c4golma5893ktp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsKZTSORmMkOlfBJk92T-L2TpYenWEv7Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "823934126346-hpdjet8tqpfpg47pf0c4golma5893ktp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
